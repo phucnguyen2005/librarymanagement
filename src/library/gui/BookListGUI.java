@@ -63,7 +63,18 @@ public class BookListGUI extends JFrame {
         List<Book> books = bookDAO.searchBooks(keyword);
         for (Book b : books) {
             int available = countAvailableCopies(b.getId());
-            model.addRow(new Object[]{b.getId(), b.getTitle(), b.getIsbn(), b.getPublishDate(), "5,000 VNĐ", available, "Mượn ngay"});
+            //model.addRow(new Object[]{b.getId(), b.getTitle(), b.getIsbn(), b.getPublishDate(), "5,000 VNĐ", available, "Mượn ngay"})
+            if (available >= 50) {;
+                model.addRow(new Object[]{
+                        b.getId(),
+                        b.getTitle(),
+                        b.getIsbn(),
+                        b.getPublishDate(),
+                        "5,000 VNĐ",
+                        available,
+                        "Mượn ngay"
+                });
+            }
         }
     }
 

@@ -170,39 +170,53 @@ public class BookCRUDGUI extends JFrame {
         }
     }
 
+
+
     private void updateBook() {
         try {
             long bookId = Long.parseLong(txtId.getText());
-            
             Book b = new Book(
                     bookId,
                     txtTitle.getText(),
                     txtIsbn.getText(),
                     txtDescription.getText(),
-                    LocalDate.parse(txtPublishDate.getText())
+                    java.time.LocalDate.parse(txtPublishDate.getText())
             );
 
-            bookDAO.updateBook(b);
+            boolean isUpdated = bookDAO.updateBook(b);
 
-            int currentQty = copyDAO.countTotalCopies(bookId);
-            int inputQty = Integer.parseInt(txtQuantity.getText());
+            if (isUpdated) {
+                int currentQty = copyDAO.countTotalCopies(bookId);
+                int inputQty = 0;
+                try {
+                    inputQty = Integer.parseInt(txtQuantity.getText());
+                } catch (NumberFormatException e) { inputQty = 0; }
 
-            if (inputQty > currentQty) {
-                int diff = inputQty - currentQty;
-                int confirm = JOptionPane.showConfirmDialog(this, 
-                    "Bạn có muốn nhập thêm " + diff + " bản copy?", 
-                    "Nhập thêm sách", JOptionPane.YES_NO_OPTION);
-                
-                if (confirm == JOptionPane.YES_OPTION) {
-                    copyDAO.addCopies(bookId, diff);
+                if (inputQty > currentQty) {
+                    int diff = inputQty - currentQty;
+                    int confirm = JOptionPane.showConfirmDialog(this,
+                            "Bạn có muốn nhập thêm " + diff + " bản copy?",
+                            "Nhập thêm sách", JOptionPane.YES_NO_OPTION);
+
+                    if (confirm == JOptionPane.YES_OPTION) {
+                        copyDAO.addCopies(bookId, diff);
+                    }
                 }
-            } 
 
-            JOptionPane.showMessageDialog(this, "Cập nhật thành công!");
-            loadData();
+                JOptionPane.showMessageDialog(this, "Cập nhật thành công!");
+                loadData();
+
+            } else {
+
+                JOptionPane.showMessageDialog(this,
+                        "Cập nhật KHÔNG HỢP LỆ!\n(Sách xuất bản trước năm 2000 không được phép chỉnh sửa)",
+                        "Lỗi",
+                        JOptionPane.ERROR_MESSAGE);
+            }
 
         } catch (Exception ex) {
-            JOptionPane.showMessageDialog(this, "Vui lòng chọn sách để sửa!");
+            ex.printStackTrace();
+            JOptionPane.showMessageDialog(this, "Vui lòng chọn sách để sửa hoặc kiểm tra dữ liệu!");
         }
     }
 

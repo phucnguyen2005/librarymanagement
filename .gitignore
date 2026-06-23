@@ -1,0 +1,23 @@
+# Build outputs
+bin/
+out/
+target/
+build/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+.vscode/
+
+# Logs and local runtime files
+*.log
+activity_log.txt
+
+# OS files
+Thumbs.db
+Desktop.ini
+.DS_Store

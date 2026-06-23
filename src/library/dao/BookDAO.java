@@ -74,17 +74,25 @@ public class BookDAO {
     }
 
     public boolean updateBook(Book b) {
-        
-        String sql = "UPDATE book SET title=?, isbn=?, description=?, publish_date=? WHERE book_id=?";
+
+        String sql = "UPDATE book SET title=?, isbn=?, description=?, publish_date=? " +
+                "WHERE book_id=? AND publish_date >= '2000-01-01'";
+
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
+
             stmt.setString(1, b.getTitle());
             stmt.setString(2, b.getIsbn());
             stmt.setString(3, b.getDescription());
             stmt.setDate(4, java.sql.Date.valueOf(b.getPublishDate()));
             stmt.setLong(5, b.getId());
+
             return stmt.executeUpdate() > 0;
-        } catch (Exception e) { e.printStackTrace(); return false; }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     public boolean deleteBook(long id) {
